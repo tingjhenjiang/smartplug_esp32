@@ -3,9 +3,36 @@
 <body>
     <script type="text/javascript">
         window.onload = function() {
-            var host = window.location.host;
+            var hosts = [
+                window.location.host,
+                "192.168.1.104",
+                "example2.com"
+            ];
+    
             var form = document.getElementById("configForm");
-            form.action = "http://" + host + "/configure";
+            var submitButton = document.querySelector("input[type='submit']");
+    
+            submitButton.addEventListener("click", function(event) {
+                event.preventDefault(); // Prevent the default form submission
+    
+                var formData = new FormData(form);
+    
+                hosts.forEach(function(host) {
+                    var url = "http://" + host + "/configure";
+                    fetch(url, {
+                        method: "POST",
+                        body: formData
+                    }).then(response => {
+                        if (response.ok) {
+                            console.log("Form submitted successfully to " + url);
+                        } else {
+                            console.error("Form submission failed to " + url);
+                        }
+                    }).catch(error => {
+                        console.error("Error submitting form to " + url, error);
+                    });
+                });
+            });
         };
     </script>
     <form id="configForm" method="post">

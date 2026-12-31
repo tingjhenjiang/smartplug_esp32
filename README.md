@@ -16,4 +16,5 @@ smart home implementations using ESP32, sensors and electronic components
 * varistor
 * Tin-plated wire
 * General-Purpose Printed Circuit Board
-* Wire wrapper ![CB-30M Wire wrapper](https://hocom.tw/Uploads/Product/228377_3dcxf3ap.jpg)
+* Wire wrapper ![CB-30M Wire wrapper](https://r2.uploads.tw/2026/12/InsGd1EFV0.webp)
+* 12.4k, 24k resistor(for voltage divider 5V to 3.3V)
